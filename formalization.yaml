@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit lower bounds for the KLS constant (C_20c >= sqrt(2*pi))"
+  description: >-
+    A new explicit lower bound C_20c >= sqrt(2*pi) (~ 2.50662827) for the Kannan-Lovasz-Simonovits
+    (KLS) inverse Cheeger constant of isotropic log-concave probability measures, improving the
+    previous recorded lower bound sqrt(3) (~ 1.7320508). Also proves C_20c^sym >= sqrt(pi) (> sqrt(3))
+    for centrally symmetric isotropic log-concave measures and verifies non-degeneracy of the
+    formalized definitions on the 1D uniform measure Unif(-sqrt(3), sqrt(3)).
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["math.PR", "math.MG"]
+  msc2020: ["52A23", "60E15"]
+
+sources:
+  - title: "Tensorization / CLT lifting from Poincare constant to inverse Cheeger constant for isotropic log-concave product measures"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted mathematical proof discovery and Lean 4 formalization under human oversight."
+  - title: "Optimization Problems (Constant C_20c: KLS constant for log-concave measures)"
+    authors: ["Terence Tao"]
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/20c.md"
+    type: "web post"
+    relationship: "background"
+  - title: "Isoperimetric constants for product probability measures"
+    authors: ["Sergey G. Bobkov", "Christian Houdre"]
+    year: 1997
+    type: "paper"
+    relationship: "background"
+    note: "Ann. Probab. 25 (1997), 184-205."
+  - title: "Isoperimetric and analytic inequalities for log-concave probability measures"
+    authors: ["Sergey G. Bobkov"]
+    year: 1999
+    type: "paper"
+    relationship: "background"
+    note: "Ann. Probab. 27 (1999), 1903-1921."
+  - title: "On the role of convexity in isoperimetry, spectral gap and concentration"
+    authors: ["Emanuel Milman"]
+    year: 2009
+    type: "paper"
+    relationship: "background"
+    note: "Invent. Math. 177 (2009), 1-43."
+  - title: "Presenting a proof of the Kannan-Lovasz-Simonovits conjecture"
+    authors: ["Pierre Bizeul", "Boaz Klartag", "Joseph Lehec"]
+    year: 2026
+    location: "https://arxiv.org/abs/2610.05474"
+    type: "preprint"
+    relationship: "background"
+  - title: "An O(1) bound for the KLS constant"
+    authors: ["Zhao Song", "Xinzhi Zhang"]
+    year: 2026
+    location: "https://arxiv.org/abs/2610.01447"
+    type: "preprint"
+    relationship: "background"
+  - title: "Rigorous lower bounds for constants 16a, 20a, 20c and 70a, and an upper bound for 23b"
+    authors: ["Vidit Patankar"]
+    year: 2026
+    location: "https://github.com/vidigoat/optimization-records/tree/main/tao"
+    type: "web post"
+    relationship: "background"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete end-to-end formalization of the KLS constant C_20c, a non-degeneracy calibration theorem
+    for Unif(-sqrt(3), sqrt(3)), the general CLT/Lindeberg lifting lemma from Poincare ratio to
+    inverse Cheeger constant of product measures, the main lower bound C_20c >= sqrt(2*pi) via
+    (Exp(1) - 1)^n, and the centrally symmetric lower bound C_20c^sym >= sqrt(pi) via Laplace^n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical proof discovery, Lean 4.35.0 formalization with Mathlib."
+  notes: >-
+    Proof discovery and Lean 4.35.0 formalization carried out with AI assistance under human review;
+    verified by `lake build` (3,220 jobs, exit 0, 0 warnings outside Challenge.lean) and all 6
+    kernels of `lake comparator --paranoid`.
+fidelity:
+  divergences: >-
+    cheegerConst, invCheegerConst, klsConstant, and klsConstantSym take values in ENNReal (with
+    0⁻¹ = ⊤), agreeing identically with the real-valued definition in constants/20c.md on all
+    log-concave measures (and verified non-degenerate via invCheegerConst unifIso1 <= sqrt(3) < ⊤).
+    Log-concavity is expressed via a measurable convex domain S and measurable convex potential V on S,
+    equivalently representing convex V : R^n -> R U {+infinity}.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Definitions audited against constants/20c.md (Euclidean L2 norm via EuclideanSpace, Metric.cthickening,
+    0 < mu(A) < 1 Borel infimum, non-degeneracy theorem on unifIso1). Static hygiene passed,
+    lake build succeeded (3220 jobs, 0 sorry outside Challenge.lean), and 6-kernel lake comparator
+    --paranoid passed all 6 kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default).
+
+alignment:
+  namespace: "Optim.KLS"
+  statements:
+    - source: "Non-degeneracy calibration on 1D isotropic uniform Unif(-sqrt(3), sqrt(3))"
+      lean: "Optim.KLS.unifIso1_admissible_and_nondegenerate"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves unifIso1 is isotropic log-concave with invCheegerConst <= sqrt(3) < top."
+    - source: "KLS constant lower bound C_20c >= sqrt(2*pi)"
+      lean: "Optim.KLS.klsConstant_ge_sqrt_two_pi"
+      module: "Challenge"
+      status: "proved"
+      note: "Uses product shifted-exponential measures (Exp(1)-1)^n and C_b^2 Hermite-truncated test functions."
+    - source: "Centrally symmetric KLS constant lower bound C_20c^sym >= sqrt(pi)"
+      lean: "Optim.KLS.klsConstantSym_ge_sqrt_pi"
+      module: "Challenge"
+      status: "proved"
+      note: "Uses product isotropic Laplace measures and odd sinh Hermite-truncated test functions."
+
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
