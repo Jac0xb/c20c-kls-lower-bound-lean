@@ -85,9 +85,10 @@ automation:
       framework: "Automated theorem proving workflow"
       tool_setup: "AI-assisted mathematical proof discovery, Lean 4.35.0 formalization with Mathlib."
   notes: >-
-    Proof discovery and Lean 4.35.0 formalization carried out with AI assistance under human review;
-    verified by `lake build` (3,220 jobs, exit 0, 0 warnings outside Challenge.lean) and all 6
-    kernels of `lake comparator --paranoid`.
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
+    Checked locally prior to submission with `lake build` and `lake comparator --config
+    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
+    this commit are recorded in Palomar's mechanical verification report.
 fidelity:
   divergences: >-
     cheegerConst, invCheegerConst, klsConstant, and klsConstantSym take values in ENNReal (with
@@ -100,11 +101,11 @@ review:
   status: "self-assessed"
   reviewers: ["Jacob (@Jac0xb)"]
   notes: >-
-    Definitions audited against constants/20c.md (Euclidean L2 norm via EuclideanSpace, Metric.cthickening,
-    0 < mu(A) < 1 Borel infimum, non-degeneracy theorem on unifIso1). Static hygiene passed,
-    lake build succeeded (3220 jobs, 0 sorry outside Challenge.lean), and 6-kernel lake comparator
-    --paranoid passed all 6 kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default).
-
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
+    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
+    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
+    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
+    commit are recorded in Palomar's mechanical verification report.
 alignment:
   namespace: "Optim.KLS"
   statements:
