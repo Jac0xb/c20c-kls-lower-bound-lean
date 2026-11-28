@@ -27,7 +27,7 @@ sources:
   - title: "Optimization Problems (Constant C_20c: KLS constant for log-concave measures)"
     authors: ["Terence Tao"]
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/20c.md"
-    type: "web post"
+    type: "web discussion"
     relationship: "background"
   - title: "Isoperimetric constants for product probability measures"
     authors: ["Sergey G. Bobkov", "Christian Houdre"]
@@ -51,19 +51,19 @@ sources:
     authors: ["Pierre Bizeul", "Boaz Klartag", "Joseph Lehec"]
     year: 2026
     location: "https://arxiv.org/abs/2610.05474"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
   - title: "An O(1) bound for the KLS constant"
     authors: ["Zhao Song", "Xinzhi Zhang"]
     year: 2026
     location: "https://arxiv.org/abs/2610.01447"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
   - title: "Rigorous lower bounds for constants 16a, 20a, 20c and 70a, and an upper bound for 23b"
     authors: ["Vidit Patankar"]
     year: 2026
     location: "https://github.com/vidigoat/optimization-records/tree/main/tao"
-    type: "web post"
+    type: "web discussion"
     relationship: "background"
 
 related_formalizations: []
