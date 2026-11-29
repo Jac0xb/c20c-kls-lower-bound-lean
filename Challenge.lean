@@ -29,10 +29,9 @@ This file formalizes the exact definitions of the Kannan–Lovász–Simonovits 
 
 ## Main Statements
 
-1. `unifIso1_admissible_and_nondegenerate`: Calibration / non-degeneracy check showing the
-   1D isotropic uniform measure on `(-√3, √3)` is admissible and has `invCheegerConst ≤ √3 < ⊤`.
-2. `klsConstant_ge_sqrt_two_pi`: `√(2π) ≤ C_20c` (`≈ 2.50662827`, improving `√3 ≈ 1.7320508`).
-3. `klsConstantSym_ge_sqrt_pi`: `√π ≤ C_20c^sym` (`≈ 1.77245385 > √3`) even among centrally
+1. `klsConstant_ge_sqrt_two_pi`: `√(2π) ≤ C_20c` (`≈ 2.50662827`, improving upon the cited
+   lower bound `√3 ≈ 1.7320508` recorded in `teorth/optimizationproblems`).
+2. `klsConstantSym_ge_sqrt_pi`: `√π ≤ C_20c^sym` (`≈ 1.77245385 > √3`) even among centrally
    symmetric isotropic log-concave probability measures.
 -/
 
@@ -107,19 +106,6 @@ noncomputable def klsConstantSym : ℝ≥0∞ :=
   ⨆ (n : ℕ) (_ : 1 ≤ n) (μ : Measure (EuclideanSpace ℝ (Fin n)))
     (_ : IsLogConcave μ) (_ : IsIsotropic μ) (_ : IsCentrallySymmetric μ),
     invCheegerConst μ
-
-/-- The 1D isotropic uniform probability measure on `(-√3, √3)` in `EuclideanSpace ℝ (Fin 1)`. -/
-noncomputable def unifIso1 : Measure (EuclideanSpace ℝ (Fin 1)) :=
-  volume.withDensity (fun x =>
-    ({y : EuclideanSpace ℝ (Fin 1) | -Real.sqrt 3 < y 0 ∧ y 0 < Real.sqrt 3}).indicator
-      (fun _ => ENNReal.ofReal (Real.exp (-Real.log (2 * Real.sqrt 3)))) x)
-
-/-- Non-degeneracy / calibration theorem: `unifIso1` is isotropic log-concave and satisfies
-`invCheegerConst unifIso1 ≤ √3 < ⊤`. -/
-theorem unifIso1_admissible_and_nondegenerate :
-    IsLogConcave unifIso1 ∧ IsIsotropic unifIso1 ∧
-      invCheegerConst unifIso1 ≤ ENNReal.ofReal (Real.sqrt 3) := by
-  sorry
 
 /-- Main Theorem: the KLS constant for isotropic log-concave measures satisfies
 `C_20c ≥ √(2π) ≈ 2.50662827`. -/

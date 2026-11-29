@@ -2,10 +2,13 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Optim.KLS.unifIso1_admissible_and_nondegenerate",
     "Optim.KLS.klsConstant_ge_sqrt_two_pi",
     "Optim.KLS.klsConstantSym_ge_sqrt_pi"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

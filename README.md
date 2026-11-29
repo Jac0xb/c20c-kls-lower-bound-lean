@@ -1,10 +1,11 @@
 # Explicit Lower Bound $C_{20c} \ge \sqrt{2\pi}$ for the Kannan–Lovász–Simonovits Constant
 
-Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization proving the explicit lower bound $C_{20c} \ge \sqrt{2\pi} \approx 2.50662827$ for the Kannan–Lovász–Simonovits (KLS) inverse Cheeger constant ([`C_20c`](https://teorth.github.io/optimizationproblems/constants/20c.html)), improving the previously recorded lower bound $\sqrt{3} \approx 1.7320508$ via CLT/Lindeberg tensorization of $(\mathrm{Exp}(1) - 1)^{\otimes n}$. Also proves $C_{20c}^{\mathrm{sym}} \ge \sqrt{\pi} \approx 1.77245385 > \sqrt{3}$ for centrally symmetric isotropic log-concave measures via $\mathrm{Laplace}^{\otimes n}$, and certifies non-degeneracy of the formalized definitions on $\mathrm{Unif}(-\sqrt{3}, \sqrt{3})$.
+Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization proving the explicit lower bound $C_{20c} \ge \sqrt{2\pi} \approx 2.50662827$ for the Kannan–Lovász–Simonovits (KLS) inverse Cheeger constant ([`C_20c`](https://teorth.github.io/optimizationproblems/constants/20c.html)), improving upon the lower bound $\sqrt{3} \approx 1.7320508$ recorded in `teorth/optimizationproblems` via CLT/Lindeberg tensorization of $(\mathrm{Exp}(1) - 1)^{\otimes n}$, together with $C_{20c}^{\mathrm{sym}} \ge \sqrt{\pi} \approx 1.77245385 > \sqrt{3}$ for centrally symmetric isotropic log-concave measures via $\mathrm{Laplace}^{\otimes n}$.
+
+*Priority and ancillary checks:* Improvements are stated relative to the cited table and references; broader priority across the wider literature is left open. An elementary 1D uniform non-degeneracy check (`Optim.KLS.unifIso1_admissible_and_nondegenerate`) is retained as an ancillary check in `Solution` modules rather than a selected theorem in `comparator.json`.
 
 ## Exported Theorems (`Challenge.lean`)
 
-- `Optim.KLS.unifIso1_admissible_and_nondegenerate`
 - `Optim.KLS.klsConstant_ge_sqrt_two_pi`
 - `Optim.KLS.klsConstantSym_ge_sqrt_pi`
 
